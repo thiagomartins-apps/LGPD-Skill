@@ -41,10 +41,8 @@ It audits source code, databases, APIs, frontend consent/GPC/cookies, DevOps/CI-
 ### 📦 Installation & Usage
 1. Install via **Agensi.io** or copy this repository folder (`SKILL.md`, `references/`, `assets/`) into your agent's skills directory (e.g., `.claude/skills/privacy-compliance-auditor/`, `.cursor/skills/`, or `~/.gemini/antigravity/skills/`).
 2. Ask your agent in natural language:
-   - **LGPD audit (default):** `"Audit ./src for LGPD compliance"`
-   - **GDPR audit:** `"Run a GDPR privacy audit on ./src"`
-   - **CCPA/CPRA (US) audit:** `"Audit ./src for CCPA/CPRA compliance"`
-   - **Multi-regulation audit:** `"Audit this repository for LGPD, GDPR, and CCPA/CPRA compliance"`
+   - **Interactive selection (recommended for token efficiency):** `"Audit ./src for privacy compliance"` — the agent will ask which region you want (**Brazil / LGPD**, **EU / GDPR**, **US / CCPA-CPRA**, or **Global**) and load only the corresponding reference.
+   - **Direct regulation:** `"Audit ./src for LGPD compliance"`, `"Run a GDPR privacy audit on ./src"`, or `"Audit ./src for CCPA/CPRA compliance"`.
 3. Review each proposed stage and reply **Approve** (`Aprovar`) or **Reject** (`Recusar`).
 
 ---
@@ -68,10 +66,8 @@ Ela audita código-fonte, bancos de dados, APIs, fluxos de consentimento/GPC/coo
 ### 🛠️ Como Usar
 1. Instale pelo marketplace **Agensi.io** ou copie esta pasta (`SKILL.md`, `references/`, `assets/`) para o diretório de skills do seu agente.
 2. Peça ao agente em linguagem natural:
-   - **Auditoria LGPD (padrão):** `"Audite a pasta ./src buscando conformidade com a LGPD"`
-   - **Auditoria GDPR:** `"Faça uma auditoria de privacidade GDPR na pasta ./src"`
-   - **Auditoria CCPA/CPRA (EUA):** `"Audite a pasta ./src para CCPA/CPRA"`
-   - **Multilegislativo:** `"Audite este projeto para LGPD, GDPR e CCPA/CPRA"`
+   - **Seleção interativa (economiza tokens):** `"Audite a pasta ./src buscando conformidade de privacidade"` — o agente perguntará a região desejada (**Brasil / LGPD**, **UE / GDPR**, **EUA / CCPA-CPRA** ou **Global**) e carregará apenas a referência correspondente.
+   - **Direto por legislação:** `"Audite ./src para LGPD"`, `"Faça uma auditoria GDPR em ./src"` ou `"Audite ./src para CCPA/CPRA"`.
 3. Analise cada etapa proposta e responda **Aprovar** ou **Recusar**.
 
 ---
