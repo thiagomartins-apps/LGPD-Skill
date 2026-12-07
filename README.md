@@ -1,58 +1,82 @@
-# Antigravity LGPD & GDPR Compliance Skill 🛡️🤖
+# Privacy Compliance Auditor — LGPD, GDPR & CCPA/CPRA (`privacy-compliance-auditor`) 🛡️🤖
 
-Uma Skill inteligente e interativa para o ecossistema de agentes **Antigravity**, projetada para auditar código-fonte, arquitetura de software, bancos de dados e infraestrutura de CI/CD com foco em conformidade regulatória internacional (**LGPD** e **GDPR**).
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Standard: Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills%20(SKILL.md)-10b981.svg)](SKILL.md)
 
-Esta Skill utiliza como bases de conhecimento o **Guia de Proteção de Dados Pessoais do Ministério da Ciência, Tecnologia e Inovação (MCTI)** e o **Regulamento Geral sobre a Proteção de Dados da União Europeia (Regulamento UE 2016/679)**.
-
----
-
-## 🚀 Funcionalidades
-
-	🔍 **Varredura Automatizada (Scanner):** Identifica a manipulação de Dados Pessoais Comuns e Sensíveis (como CPF, e-mails, dados biométricos) direto nos arquivos do projeto.
-	🐳 **Auditoria de DevOps & CI/CD:** Detecta chaves privadas, tokens e senhas expostas (*hardcoded*) em arquivos de infraestrutura (como `Dockerfile`, `docker-compose.yml` e workflows do GitHub Actions).
-	🛡️ **Análise de Vulnerabilidades:** Detecta falhas contra os princípios de segurança e confidencialidade (como logs expondo dados em texto limpo ou falta de criptografia).
-	🤝 **Fluxo 100% Assistido:** A IA elabora um plano de correção por etapas e **solicita a sua aprovação explícita** antes de efetuar qualquer alteração nos arquivos locais.
-	🌍 **Suporte Multilegislação:** Permite chavear o motor de análise para validar tanto as regras brasileiras (LGPD) quanto as diretrizes europeias (GDPR).
-	📊 **Relatório em HTML Didático:** Ao fim das correções, gera um relatório visual completo estruturado com base no Ciclo de Vida do Tratamento de Dados (Coleta, Retenção, Processamento, Compartilhamento e Eliminação).
+**English** | [Português (Brasil)](#-português-brasil)
 
 ---
 
-## 📦 Instalação
+## 🌍 English
 
-Como o Antigravity utiliza arquivos Markdown nativos para registrar novas habilidades, a instalação é extremamente simples:
+An agent-agnostic, interactive privacy and data protection compliance Skill built on the open **Agent Skills (`SKILL.md`)** standard (compatible with **Agensi.io**, Claude Code, Cursor, Codex, Gemini CLI, and Antigravity).
 
-	1. Baixe o arquivo `lgpd_skill.md` deste repositório.
-	2. Mova o arquivo para o diretório de configurações de Skills do seu agente Antigravity:
-		`bash
-		`meu-agente/skills/
-	3. Reinicie ou recarregue o seu agente. Pronto! A Skill já estará ativa e integrada à memória do auditor.
+It audits source code, databases, APIs, frontend consent/GPC/cookies, DevOps/CI-CD configs, and AI/LLM integrations against **Brazil's LGPD (Lei nº 13.709/2018 & ANPD resolutions)**, **EU's GDPR (Regulation 2016/679)**, and **US CCPA/CPRA (California & US state privacy baseline)**.
 
-## 🛠️ Como Usar
-Com a Skill instalada, você pode interagir diretamente com o seu agente através do chat ou terminal de comandos.
+### ✨ Key Features
+- **Multi-LLM & Agent-Agnostic:** Pure `SKILL.md` + `references/` + `assets/` architecture with progressive disclosure and zero vendor lock-in.
+- **100% Assisted Workflow (Read-Only by Default):** The agent groups gaps into logical stages and **never edits code or schemas without your explicit approval**.
+- **Up-to-Date Regulatory Coverage:**
+  - **LGPD (Brazil):** Personal & sensitive data (Art. 5), legal bases (Arts. 7 & 11), data subject rights (Art. 18), retention/deletion (Arts. 15–16), automated decisions/AI (Art. 20), security & **ANPD Res. 15/2024** (3-business-day breach notification) & **ANPD Res. 19/2024** (international transfers).
+  - **GDPR (EU):** Arts. 4–9, data subject rights & right to erasure (Arts. 15–22), Privacy by Design (Art. 25), security & 72h breach notification (Arts. 32–34), Chapter V international transfers.
+  - **CCPA/CPRA (US):** Personal & Sensitive PI (§ 1798.140), consumer rights (Know/Delete/Correct/Opt-Out/Limit SPI), **Global Privacy Control (`Sec-GPC`)**, AdTech sharing opt-outs, and reasonable security (§ 1798.150).
+- **AI/LLM & DevOps Security:** Detects unmasked PII sent to external LLM APIs, unredacted request logs, missing deletion/portability flows, pre-consent trackers, and hardcoded secrets.
+- **Visual HTML Compliance Report:** Generates a standalone HTML report structured by the Data Lifecycle (Collection, Retention, Processing, Sharing, Deletion).
 
-	1. **Iniciar a Varredura Padrão (LGPD)**
-Para começar a auditoria em uma pasta específica do seu projeto utilizando a legislação brasileira como base, digite:
+### 📂 Structure
+```text
+.
+├── SKILL.md                          # Main skill definition (YAML frontmatter + instructions)
+├── references/
+│   ├── lgpd-brazil.md                # LGPD + MCTI + ANPD Res. 15/2024 & 19/2024
+│   ├── gdpr-eu.md                    # GDPR (EU 2016/679)
+│   ├── us-ccpa-cpra.md               # US CCPA/CPRA (California & US state baseline)
+│   └── technical-checklist.md        # Layer-by-layer technical audit checklist
+├── assets/
+│   └── report-template.html          # Standalone HTML compliance report template
+├── LICENSE                           # MIT License
+└── README.md
+```
 
-		@nome-do-agente varrer_projeto_LGPD_GDPR na pasta ./src
+### 📦 Installation & Usage
+1. Install via **Agensi.io** or copy this repository folder (`SKILL.md`, `references/`, `assets/`) into your agent's skills directory (e.g., `.claude/skills/privacy-compliance-auditor/`, `.cursor/skills/`, or `~/.gemini/antigravity/skills/`).
+2. Ask your agent in natural language:
+   - **LGPD audit (default):** `"Audit ./src for LGPD compliance"`
+   - **GDPR audit:** `"Run a GDPR privacy audit on ./src"`
+   - **CCPA/CPRA (US) audit:** `"Audit ./src for CCPA/CPRA compliance"`
+   - **Multi-regulation audit:** `"Audit this repository for LGPD, GDPR, and CCPA/CPRA compliance"`
+3. Review each proposed stage and reply **Approve** (`Aprovar`) or **Reject** (`Recusar`).
 
-	2. **Iniciar a Varredura Internacional (GDPR)**
-Para chavear a persona e as citações técnico-legais para o regulamento europeu, utilize a flag --regra=gdpr:
+---
 
-		@nome-do-agente varrer_projeto_LGPD_GDPR na pasta ./src --regra=gdpr
+## 🇧🇷 Português (Brasil)
 
-	3. **Fluxo Assistido (Aprovação por Etapas)**
-O agente listará as falhas encontradas uma por uma e aguardará o seu comando no chat.
+Uma Skill interativa e agnóstica de agente para auditoria de privacidade e proteção de dados, construída no padrão aberto **Agent Skills (`SKILL.md`)** (compatível com **Agensi.io**, Claude Code, Cursor, Codex, Gemini CLI e Antigravity).
 
-	Para aceitar a alteração sugerida pela IA, digite: [Aprovar] ou Sim.
+Ela audita código-fonte, bancos de dados, APIs, fluxos de consentimento/GPC/cookies no front-end, configurações de DevOps/CI-CD e integrações com IA/LLMs com foco na **LGPD (Lei nº 13.709/2018 e Resoluções da ANPD)**, **GDPR (Regulamento UE 2016/679)** e **CCPA/CPRA (EUA)**.
 
-	Para ignorar o ponto apontado, digite: [Recusar] ou Não.
+### ✨ Funcionalidades
+- **Compatível com Qualquer LLM:** Estrutura padrão `SKILL.md` + `references/` + `assets/`, com *progressive disclosure* e sem dependência de plataforma específica.
+- **Fluxo 100% Assistido (Somente Leitura por Padrão):** O agente agrupa as inconformidades por etapas e **nunca altera arquivos ou schemas sem sua aprovação explícita**.
+- **Base Regulatória Atualizada:**
+  - **LGPD (Brasil):** Dados pessoais e sensíveis (Art. 5º), bases legais (Arts. 7º e 11), direitos dos titulares (Art. 18), retenção e eliminação (Arts. 15–16), decisões automatizadas/IA (Art. 20), segurança e **Resolução CD/ANPD nº 15/2024** (incidentes em 3 dias úteis) e **Resolução CD/ANPD nº 19/2024** (transferência internacional).
+  - **GDPR (UE):** Arts. 4–9, direitos dos titulares e esquecimento (Arts. 15–22), *Privacy by Design* (Art. 25), segurança e notificação em 72h (Arts. 32–34), transferência internacional (Capítulo V).
+  - **CCPA/CPRA (EUA):** PI e Sensitive PI (§ 1798.140), direitos do consumidor (acesso, exclusão, correção, opt-out de venda/compartilhamento), suporte a **Global Privacy Control (`Sec-GPC`)** e segurança razoável (§ 1798.150).
+- **Segurança em IA/LLMs e DevOps:** Detecta envio de PII sem mascaramento para APIs de LLMs, logs expondo dados brutos, ausência de exclusão/portabilidade, rastreadores disparando antes do consentimento e segredos *hardcoded*.
+- **Relatório Visual em HTML:** Gera um relatório HTML autocontido organizado pelo Ciclo de Vida dos Dados (Coleta, Retenção, Processamento, Compartilhamento e Eliminação).
 
-	4. **Visualizar o Relatório Final**
-Após a conclusão das etapas, a Skill invocará a API do sistema para gerar automaticamente um arquivo chamado relatorio_lgpd.html ou relatorio_gdpr.html na raiz do seu projeto. Basta abri-lo em qualquer navegador para visualizar o painel de conformidade.
+### 🛠️ Como Usar
+1. Instale pelo marketplace **Agensi.io** ou copie esta pasta (`SKILL.md`, `references/`, `assets/`) para o diretório de skills do seu agente.
+2. Peça ao agente em linguagem natural:
+   - **Auditoria LGPD (padrão):** `"Audite a pasta ./src buscando conformidade com a LGPD"`
+   - **Auditoria GDPR:** `"Faça uma auditoria de privacidade GDPR na pasta ./src"`
+   - **Auditoria CCPA/CPRA (EUA):** `"Audite a pasta ./src para CCPA/CPRA"`
+   - **Multilegislativo:** `"Audite este projeto para LGPD, GDPR e CCPA/CPRA"`
+3. Analise cada etapa proposta e responda **Aprovar** ou **Recusar**.
 
-## 📝 Licença e Créditos
-**Desenvolvido por:** Thiago Martins
+---
 
-**Bases de Conhecimento:** Resumo técnico estruturado a partir do Guia Oficial de Proteção de Dados Pessoais — MCTI (1ª Edição)  e das diretrizes do Regulamento Europeu UE 2016/679.  
-
-Este projeto é livre para reprodução e modificação para fins não comerciais, desde que citada a fonte (Copyleft MCTI).
+## 📝 License & Credits / Licença e Créditos
+- **Author / Autor:** Thiago Martins
+- **License / Licença:** [MIT License](LICENSE)
+- **Official Knowledge Sources / Fontes Oficiais:** Guia de Proteção de Dados Pessoais (MCTI), Lei nº 13.709/2018 (LGPD), Resoluções CD/ANPD nº 15/2024 e nº 19/2024, Regulamento Geral sobre a Proteção de Dados da União Europeia (Regulamento UE 2016/679), e California Consumer Privacy Act / Privacy Rights Act (CCPA/CPRA, Cal. Civ. Code § 1798.100 et seq.).

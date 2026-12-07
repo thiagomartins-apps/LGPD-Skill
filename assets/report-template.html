@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Compliance Report — {{REGULATION}}</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --critical: #ef4444;
+      --high: #f97316;
+      --medium: #eab308;
+      --low: #22c55e;
+      --applied: #10b981;
+      --pending: #f59e0b;
+      --rejected: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    header h1 { font-size: 1.5rem; color: var(--primary); }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .card .value { font-size: 1.8rem; font-weight: 700; margin-top: 0.25rem; }
+    .phase-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .phase-section h2 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--primary);
+    }
+    .finding {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .finding:last-child { margin-bottom: 0; }
+    .finding-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .finding-title { font-weight: 600; font-size: 1rem; }
+    .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .sev-critical { background: rgba(239,68,68,0.2); color: var(--critical); }
+    .sev-high { background: rgba(249,115,22,0.2); color: var(--high); }
+    .sev-medium { background: rgba(234,179,8,0.2); color: var(--medium); }
+    .sev-low { background: rgba(34,197,94,0.2); color: var(--low); }
+    .status-applied { background: rgba(16,185,129,0.2); color: var(--applied); }
+    .status-pending { background: rgba(245,158,11,0.2); color: var(--pending); }
+    .status-rejected { background: rgba(100,116,139,0.2); color: var(--rejected); }
+    .finding-meta { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .finding-desc { font-size: 0.925rem; }
+    code {
+      background: rgba(15,23,42,0.7);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.825rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Privacy Compliance Report ({{REGULATION}})</h1>
+        <p class="meta">Project: <strong>{{PROJECT_NAME}}</strong> · Audited on {{AUDIT_DATE}}</p>
+      </div>
+      <div class="meta">Skill: <code>privacy-compliance-auditor</code> v2.0.0</div>
+    </header>
+
+    <section class="summary-grid">
+      <div class="card">
+        <div class="label">Total Findings</div>
+        <div class="value">{{TOTAL_FINDINGS}}</div>
+      </div>
+      <div class="card">
+        <div class="label">Applied Fixes</div>
+        <div class="value" style="color: var(--applied);">{{APPLIED_COUNT}}</div>
+      </div>
+      <div class="card">
+        <div class="label">Pending / Skipped</div>
+        <div class="value" style="color: var(--pending);">{{PENDING_COUNT}}</div>
+      </div>
+      <div class="card">
+        <div class="label">Critical / High</div>
+        <div class="value" style="color: var(--critical);">{{CRITICAL_HIGH_COUNT}}</div>
+      </div>
+    </section>
+
+    <!-- Group findings by Data Lifecycle Phase: Collection, Retention, Processing, Sharing, Deletion -->
+    <section class="phase-section">
+      <h2>1. Collection (Coleta)</h2>
+      {{COLLECTION_FINDINGS}}
+    </section>
+
+    <section class="phase-section">
+      <h2>2. Retention (Retenção)</h2>
+      {{RETENTION_FINDINGS}}
+    </section>
+
+    <section class="phase-section">
+      <h2>3. Processing (Processamento)</h2>
+      {{PROCESSING_FINDINGS}}
+    </section>
+
+    <section class="phase-section">
+      <h2>4. Sharing &amp; Transfers (Compartilhamento)</h2>
+      {{SHARING_FINDINGS}}
+    </section>
+
+    <section class="phase-section">
+      <h2>5. Deletion &amp; Anonymization (Eliminação)</h2>
+      {{DELETION_FINDINGS}}
+    </section>
+
+    <footer>
+      Generated by LGPD &amp; GDPR Assisted Compliance Auditor · MIT License · Thiago Martins
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Local planning & internal docs (not published to GitHub)
+docs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
