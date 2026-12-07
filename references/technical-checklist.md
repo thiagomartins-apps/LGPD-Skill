@@ -29,5 +29,5 @@ Use this checklist across all layers of the target codebase. Adapt search patter
 
 ## 5. AI / LLM Integrations & Cross-Border Transfers (Sharing & Automated Decisions)
 - **Unmasked PII Sent to External LLMs/APIs:** Inspect calls to OpenAI, Anthropic, Gemini, third-party analytics, or webhook integrations to see if raw PII (`cpf`, `email`, `name`, health/financial records) is sent in prompts without anonymization/pseudonymization.
-- **Cross-Border Region Configuration:** Check cloud provider regions (`us-east-1`, `eu-west-1`, `sa-east-1`), bucket locations, and third-party SaaS endpoints against **ANPD Res. 19/2024** (LGPD) or **GDPR Chapter V**.
+- **Cross-Border Region & Data Localization:** Check cloud provider regions (`us-east-1`, `eu-west-1`, `sa-east-1`, `ap-southeast-1`, `cn-north-1`), bucket locations, and third-party SaaS endpoints against **ANPD Res. 19/2024** (LGPD), **GDPR Chapter V**, **Australia APP 8 / Singapore PDPA s.26 / Japan APPI Art. 28**, or **China PIPL Arts. 38–40** (mandatory mainland China storage for qualifying entities).
 - **Automated Decision Transparency:** If ML/AI models make automated decisions affecting users (credit, hiring, pricing, moderation), check for human-review/appeal mechanisms (LGPD Art. 20 / GDPR Art. 22).
