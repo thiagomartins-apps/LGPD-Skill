@@ -1,6 +1,9 @@
 # Local planning & internal docs (not published to GitHub)
 docs/
 
+# Release packages
+*.zip
+
 # OS / Editor
 .DS_Store
 Thumbs.db
